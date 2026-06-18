@@ -1,0 +1,36 @@
+name: CI-CD Staging Pipeline
+
+# 1. Trigger the pipeline on push to the main branch
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Simulate Code Linting & Testing
+        run: |
+          echo "Running unit tests..."
+          echo "All tests passed successfully!"
+
+  deploy-to-staging:
+    needs: build-and-test  # Only runs if the build/test job passes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Example using a generic deployment placeholder.
+      # In a real Azure setup, you would use: azure/webapps-deploy@v2
+      - name: Deploy to Staging Environment
+        env:
+          STAGING_API_KEY: ${{ secrets.STAGING_DEPLOY_KEY }}
+        run: |
+          echo "Connecting to Staging Server using Secrets..."
+          echo "Deploying application code..."
+          echo "Deployment successful! Verification check: 200 OK"
